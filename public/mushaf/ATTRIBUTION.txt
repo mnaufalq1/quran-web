@@ -1,0 +1,21 @@
+QuranWeb - Mushaf Image Attribution
+
+Asset: Quran Images
+Maintainer: Miftah Fentaw
+Copyright: (c) 2026 Miftah Fentaw
+
+Repository:
+https://github.com/Miftah-Fentaw/Quran-Images
+
+Repository License: MIT
+
+Original high-resolution image source:
+https://github.com/GovarJabbar/Quran-PNG
+
+Original image generator: quran.com-images
+
+The original image source does not include an explicit
+license file. Its underlying image rights remain unverified.
+
+These assets are used for the digital Mushaf reader
+in QuranWeb.

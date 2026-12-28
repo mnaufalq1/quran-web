@@ -1,0 +1,902 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --quran-primary: #145544;
+  --quran-primary-dark: #0d382d;
+  --quran-gold: #d4b77c;
+  --quran-paper: #faf5e9;
+  --quran-background: #f8faf9;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --quran-background: #101815;
+  --quran-primary: #26785f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Center Book Spine */
+.mushaf-book-spine {
+  position: absolute;
+
+  z-index: 30;
+
+  top: 0;
+  bottom: 40px;
+  left: 50%;
+
+  width: clamp(10px, 1.5%, 20px);
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to right,
+    rgba(75, 55, 30, 0.15) 0%,
+    rgba(255, 255, 255, 0.25) 25%,
+    rgba(75, 55, 30, 0.18) 50%,
+    rgba(255, 255, 255, 0.25) 75%,
+    rgba(75, 55, 30, 0.15) 100%
+  );
+}
+
+/* Center Highlight */
+.mushaf-book-spine__highlight {
+  position: absolute;
+
+  left: 50%;
+  top: 0;
+  bottom: 0;
+
+  width: 1px;
+
+  transform: translateX(-50%);
+
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Center Shadow */
+.mushaf-book-spine__shadow {
+  position: absolute;
+  inset: 0;
+
+  box-shadow:
+    inset 4px 0 5px -5px rgba(0, 0, 0, 0.55),
+    inset -4px 0 5px -5px rgba(0, 0, 0, 0.55);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-book-shell {
+    scroll-behavior: auto;
+  }
+}
+
+/* ========================================
+   QURANWEB - MUSHAF PAPER TEXTURE
+======================================== */
+
+:root {
+  --mushaf-texture-opacity: 0.12;
+}
+
+/* Paper Texture Overlay */
+.mushaf-paper-texture {
+  position: absolute;
+  inset: 0;
+
+  z-index: 10;
+
+  pointer-events: none;
+
+  opacity: var(--mushaf-texture-opacity);
+
+  mix-blend-mode: multiply;
+
+  background-image:
+    radial-gradient(
+      rgba(100, 78, 43, 0.22) 0.4px,
+      transparent 0.7px
+    ),
+    radial-gradient(
+      rgba(255, 255, 255, 0.65) 0.4px,
+      transparent 0.8px
+    ),
+    linear-gradient(
+      110deg,
+      rgba(120, 95, 55, 0.035),
+      transparent 35%,
+      rgba(120, 95, 55, 0.025) 70%,
+      transparent
+    );
+
+  background-size:
+    5px 5px,
+    7px 7px,
+    100% 100%;
+
+  background-position:
+    0 0,
+    2px 3px,
+    0 0;
+}
+
+/* ========================================
+   QURANWEB - MUSHAF THEME SYSTEM
+======================================== */
+
+.mushaf-theme-root {
+  --mushaf-paper: #faf5e9;
+  --mushaf-paper-edge: #e6dbc1;
+  --mushaf-border: #145544;
+  --mushaf-gold: #b89a56;
+  --mushaf-ink: #25251f;
+  --mushaf-cover: #d9c9a6;
+}
+
+/* Theme-aware Spine */
+.mushaf-book-spine {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--mushaf-border) 20%, transparent),
+    rgba(255, 255, 255, 0.25),
+    color-mix(in srgb, var(--mushaf-border) 20%, transparent)
+  );
+}
+
+/* Theme-aware Paper Texture */
+.mushaf-paper-texture {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+
+  opacity: var(--mushaf-texture-opacity, 0.12);
+  mix-blend-mode: multiply;
+
+  background-image:
+    radial-gradient(
+      rgba(100, 78, 43, 0.22) 0.4px,
+      transparent 0.7px
+    ),
+    radial-gradient(
+      rgba(255, 255, 255, 0.65) 0.4px,
+      transparent 0.8px
+    ),
+    linear-gradient(
+      110deg,
+      rgba(120, 95, 55, 0.035),
+      transparent 35%,
+      rgba(120, 95, 55, 0.025) 70%,
+      transparent
+    );
+
+  background-size:
+    5px 5px,
+    7px 7px,
+    100% 100%;
+}
+
+/* ========================================
+   QURANWEB - PHYSICAL MUSHAF BOOK EFFECT
+======================================== */
+
+/* Main Book Container */
+.mushaf-book-shell {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 3px;
+  border-radius: 7px;
+
+  background: linear-gradient(
+    180deg,
+    var(--mushaf-paper-edge),
+    var(--mushaf-paper)
+  );
+
+  /* Default: Shadow OFF */
+  box-shadow: none;
+
+  transition: box-shadow 200ms ease;
+}
+
+/* Book Shadow ON */
+.mushaf-book-shell[data-shadow="on"] {
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.20),
+    0 5px 12px rgba(0, 0, 0, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.10);
+}
+
+/* Book Shadow OFF */
+.mushaf-book-shell[data-shadow="off"] {
+  box-shadow: none;
+}
+
+/* Book Pages Wrapper */
+.mushaf-book-content {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+/* Paper Edges */
+.mushaf-book-edge {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  pointer-events: none;
+
+  /* Default: No Edge Shadow */
+  box-shadow: none;
+}
+
+/* Left Edge */
+.mushaf-book-edge--left {
+  left: 0;
+
+  background: linear-gradient(
+    to right,
+    var(--mushaf-paper-edge),
+    var(--mushaf-paper),
+    var(--mushaf-paper-edge)
+  );
+}
+
+/* Right Edge */
+.mushaf-book-edge--right {
+  right: 0;
+
+  background: linear-gradient(
+    to left,
+    var(--mushaf-paper-edge),
+    var(--mushaf-paper),
+    var(--mushaf-paper-edge)
+  );
+}
+
+/* Edge Shadow ON */
+.mushaf-book-shell[data-shadow="on"]
+.mushaf-book-edge--left {
+  box-shadow:
+    -1px 0 0 rgba(100, 80, 45, 0.25),
+    1px 0 0 rgba(255, 255, 255, 0.8),
+    2px 0 0 rgba(130, 110, 75, 0.25);
+}
+
+.mushaf-book-shell[data-shadow="on"]
+.mushaf-book-edge--right {
+  box-shadow:
+    1px 0 0 rgba(100, 80, 45, 0.25),
+    -1px 0 0 rgba(255, 255, 255, 0.8),
+    -2px 0 0 rgba(130, 110, 75, 0.25);
+}
+
+/* Center Book Spine */
+.mushaf-book-spine {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  bottom: 40px;
+  left: 50%;
+  width: clamp(10px, 1.5%, 20px);
+
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--mushaf-border) 20%, transparent),
+    rgba(255, 255, 255, 0.25),
+    color-mix(in srgb, var(--mushaf-border) 20%, transparent)
+  );
+}
+
+/* Center Highlight */
+.mushaf-book-spine__highlight {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Center Shadow */
+.mushaf-book-spine__shadow {
+  position: absolute;
+  inset: 0;
+
+  box-shadow:
+    inset 4px 0 5px -5px rgba(0, 0, 0, 0.55),
+    inset -4px 0 5px -5px rgba(0, 0, 0, 0.55);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-book-shell {
+    transition: none;
+  }
+}
+
+
+/* ========================================
+   QURANWEB - MUSHAF PAGE FLIP ANIMATION
+======================================== */
+
+.mushaf-flip-container {
+  position: absolute;
+  inset: 3px;
+  z-index: 40;
+
+  perspective: 1800px;
+  pointer-events: none;
+}
+
+/* Animated Paper */
+
+.mushaf-flip-sheet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Reading Modes */
+
+.mushaf-flip-sheet--double {
+  width: 50%;
+}
+
+.mushaf-flip-sheet--single {
+  width: 100%;
+}
+
+/* Paper Surface */
+
+.mushaf-flip-face {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  background: var(--mushaf-paper, #faf5e9);
+}
+
+.mushaf-flip-face > div {
+  width: 100%;
+  height: 100%;
+}
+
+.mushaf-flip-face--back {
+  transform: rotateY(180deg);
+}
+
+/* RTL Next Page */
+
+.mushaf-flip-sheet--next {
+  left: 0;
+
+  transform-origin: right center;
+
+  animation:
+    mushaf-flip-next
+    var(--mushaf-flip-duration, 650ms)
+    ease-in-out
+    forwards;
+}
+
+/* RTL Previous Page */
+
+.mushaf-flip-sheet--previous {
+  right: 0;
+
+  transform-origin: left center;
+
+  animation:
+    mushaf-flip-previous
+    var(--mushaf-flip-duration, 650ms)
+    ease-in-out
+    forwards;
+}
+
+/* Double Page Animation */
+
+@keyframes mushaf-flip-next {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes mushaf-flip-previous {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+/* Single Page Animation */
+
+.mushaf-flip-sheet--single.mushaf-flip-sheet--next {
+  animation-name: mushaf-single-next;
+}
+
+.mushaf-flip-sheet--single.mushaf-flip-sheet--previous {
+  animation-name: mushaf-single-previous;
+}
+
+@keyframes mushaf-single-next {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotateY(85deg);
+    opacity: 0;
+  }
+}
+
+@keyframes mushaf-single-previous {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotateY(-85deg);
+    opacity: 0;
+  }
+}
+
+/* Animated Paper Shadow */
+
+.mushaf-flip-face::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0, 0, 0, 0.18)
+  );
+
+  animation:
+    mushaf-flip-shading
+    var(--mushaf-flip-duration, 650ms)
+    ease-in-out
+    forwards;
+}
+
+@keyframes mushaf-flip-shading {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Respect Shadow Preferences */
+
+.mushaf-flip-container[data-shadow="off"]
+.mushaf-flip-face::after {
+  display: none;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-flip-sheet,
+  .mushaf-flip-face::after {
+    animation: none;
+  }
+}
+
+
+/* =========================================
+   MUSHAF FULLSCREEN READING
+========================================= */
+
+.mushaf-reader-root {
+  min-width: 0;
+}
+
+/* Native and fallback fullscreen */
+.mushaf-reader-root[data-fullscreen="on"],
+.mushaf-reader-root:fullscreen {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+
+  margin: 0;
+  padding: clamp(8px, 2vw, 24px);
+
+  padding-top: max(
+    8px,
+    env(safe-area-inset-top)
+  );
+
+  padding-bottom: max(
+    12px,
+    env(safe-area-inset-bottom)
+  );
+
+  background: var(--background);
+  color: var(--foreground);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+}
+
+/* CSS fullscreen fallback */
+.mushaf-reader-root[data-fullscreen-fallback="on"] {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+/* Native fullscreen backdrop */
+.mushaf-reader-root::backdrop {
+  background: var(--background);
+}
+
+/* Fullscreen content */
+.mushaf-reader-root[data-fullscreen="on"]
+.mushaf-theme-root {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* Reading area */
+.mushaf-reader-root[data-fullscreen="on"]
+.mushaf-reading-area {
+  padding: clamp(4px, 1vw, 16px);
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Reading layout */
+.mushaf-reader-root[data-fullscreen="on"]
+.mushaf-reading-layout {
+  width: 100%;
+  max-width: none;
+}
+
+/* Single page sizing */
+.mushaf-reader-root[data-fullscreen="on"]
+[data-reading-mode="single"] {
+  min-width: 0;
+}
+
+.mushaf-reader-root[data-fullscreen="on"]
+.mushaf-reading-book {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+/* Single page fullscreen */
+.mushaf-reader-root[data-fullscreen="on"][data-reading-mode="single"]
+.mushaf-reading-book {
+  max-width: min(
+    100%,
+    760px,
+    max(220px, calc((100dvh - 240px) * 0.68))
+  );
+}
+
+/* Double page fullscreen */
+.mushaf-reader-root[data-fullscreen="on"][data-reading-mode="double"]
+.mushaf-reading-book {
+  max-width: min(
+    100%,
+    1280px,
+    max(360px, calc((100dvh - 240px) * 1.36))
+  );
+}
+
+/* Mobile fullscreen */
+@media (max-width: 767px) {
+  .mushaf-reader-root[data-fullscreen="on"] {
+    padding-inline: 6px;
+  }
+
+  .mushaf-reader-root[data-fullscreen="on"]
+  .mushaf-reading-area {
+    padding: 2px;
+  }
+
+  .mushaf-reader-root[data-fullscreen="on"]
+  .mushaf-reading-book {
+    max-width: 100%;
+  }
+}
+
+/* Short landscape screens */
+@media (max-height: 500px) and (orientation: landscape) {
+  .mushaf-reader-root[data-fullscreen="on"]
+  .mushaf-reading-book {
+    max-width: 100%;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-reader-root[data-fullscreen="on"] {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* =========================================
+   MUSHAF FOCUS MODE
+========================================= */
+
+.mushaf-reader-root[data-focus-mode="on"] {
+  padding: clamp(6px, 1vw, 16px);
+
+  padding-top: max(
+    6px,
+    env(safe-area-inset-top)
+  );
+
+  padding-bottom: max(
+    8px,
+    env(safe-area-inset-bottom)
+  );
+
+  background: var(--background);
+}
+
+/* Focus content wrapper */
+.mushaf-reader-root[data-focus-mode="on"]
+.mushaf-theme-root {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+/* Minimal top controls */
+.mushaf-focus-controls {
+  width: 100%;
+  min-height: 36px;
+  margin-inline: auto;
+  opacity: 0.7;
+
+  transition: opacity 180ms ease;
+}
+
+.mushaf-focus-controls:hover,
+.mushaf-focus-controls:focus-within {
+  opacity: 1;
+}
+
+/* Remove reading area decorations */
+.mushaf-reader-root[data-focus-mode="on"]
+.mushaf-reading-area {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Reading layout */
+.mushaf-reader-root[data-focus-mode="on"]
+.mushaf-reading-layout {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Single page focus sizing */
+.mushaf-reader-root[data-focus-mode="on"][data-reading-mode="single"]
+.mushaf-reading-book {
+  max-width: min(
+    100%,
+    900px,
+    max(220px, calc((100dvh - 150px) * 0.68))
+  );
+}
+
+/* Double page focus sizing */
+.mushaf-reader-root[data-focus-mode="on"][data-reading-mode="double"]
+.mushaf-reading-book {
+  max-width: min(
+    100%,
+    1500px,
+    max(360px, calc((100dvh - 150px) * 1.36))
+  );
+}
+
+/* Touchscreen controls */
+@media (hover: none) {
+  .mushaf-focus-controls {
+    opacity: 1;
+  }
+}
+
+/* Mobile focus mode */
+@media (max-width: 767px) {
+  .mushaf-reader-root[data-focus-mode="on"] {
+    padding-inline: 4px;
+  }
+
+  .mushaf-reader-root[data-focus-mode="on"]
+  .mushaf-reading-book {
+    max-width: 100%;
+  }
+
+  .mushaf-focus-controls {
+    padding-inline: 6px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-focus-controls {
+    transition: none;
+  }
+}
