@@ -37,7 +37,7 @@ export function DashboardLastReadCard() {
   );
 
   return (
-    <Card className="flex flex-col justify-between">
+    <Card className="flex flex-col">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-lg">
           <BookOpen className="h-5 w-5 text-primary" />
@@ -102,15 +102,6 @@ export function DashboardLastReadCard() {
             </p>
           </div>
         )}
-
-        <div className="pt-1">
-          <Button className="w-full" size="sm" asChild>
-            <Link href="/quran">
-              {lastRead ? "Lanjut Baca Al-Qur'an" : "Mulai Baca Al-Qur'an"}
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
       </CardContent>
     </Card>
   );

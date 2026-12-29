@@ -88,7 +88,7 @@ export function DashboardPrayerCard() {
   const nextPrayer = now ? getNextPrayer(timings, now) : null;
 
   return (
-    <Card className="flex flex-col justify-between">
+    <Card className="flex justify-between">
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-2">
           <div>
@@ -194,15 +194,6 @@ export function DashboardPrayerCard() {
             </div>
           </>
         )}
-
-        <div className="pt-1">
-          <Button variant="outline" size="sm" className="w-full" asChild>
-            <Link href="/jadwal-sholat">
-              Lihat Jadwal Lengkap
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
       </CardContent>
     </Card>
   );
